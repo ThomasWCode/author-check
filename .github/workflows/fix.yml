@@ -69,4 +69,4 @@ jobs:
   recheck:
     needs: fix
     if: ${{ !cancelled() && needs.fix.result != 'skipped' && github.event_name == 'issue_comment' }}
-    uses: ThomasWCode/author-check/.github/workflows/check.yml@main
+    uses: ./.github/workflows/check.yml
