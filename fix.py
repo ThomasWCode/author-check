@@ -27,7 +27,7 @@ import argparse, base64, json, os, re, subprocess, sys, tempfile, time
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK_YML = os.path.join(HERE, ".github", "workflows", "check.yml")
-OWNER = "ThomasWCode"
+OWNER = "werkeln"
 FLAGS = {"i": re.I, "m": re.M, "s": re.S}
 IDENTITY = re.compile(rb"^(.*) <(.*)> (\d+ [+-]\d{4})$")
 SIGNATURES = (b"gpgsig", b"gpgsig-sha256")

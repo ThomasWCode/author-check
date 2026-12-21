@@ -1,4 +1,4 @@
-# Runs the shared author check from ThomasWCode/author-check on every PR
+# Runs the shared author check from werkeln/author-check on every PR
 # change and every comment or review on a PR. A "/author-check fix" comment
 # from the repo owner also runs the fix, which repairs what the check fails.
 name: author-check
@@ -29,7 +29,7 @@ jobs:
       (github.event_name != 'issue_comment' || github.event.issue.pull_request) &&
       !(github.event_name == 'issue_comment' && github.event.action == 'created' &&
       startsWith(github.event.comment.body, '/author-check fix') && github.event.comment.author_association == 'OWNER')
-    uses: ThomasWCode/author-check/.github/workflows/check.yml@main
+    uses: werkeln/author-check/.github/workflows/check.yml@main
   fix:
     if: >-
       github.event_name == 'issue_comment' && github.event.action == 'created' && github.event.issue.pull_request &&
@@ -39,4 +39,4 @@ jobs:
       pull-requests: write
       issues: write
       statuses: write
-    uses: ThomasWCode/author-check/.github/workflows/fix.yml@main
+    uses: werkeln/author-check/.github/workflows/fix.yml@main

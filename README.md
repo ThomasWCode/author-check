@@ -14,7 +14,7 @@ Copy [`caller/author-check.yml`](caller/author-check.yml) to `.github/workflows/
 repo-guard adds the caller to new repos but leaves an existing one as it is. After changing [`caller/author-check.yml`](caller/author-check.yml), merge that first (with anything it names already on `main`), then open an update PR in every repo and merge those:
 
 ```sh
-gh workflow run guard.yml -R ThomasWCode/repo-guard -f update_callers=true
+gh workflow run guard.yml -R werkeln/repo-guard -f update_callers=true
 ```
 
 ## Fixing a failed check
@@ -34,15 +34,15 @@ Start it either way:
 - **On demand:**
 
   ```sh
-  gh workflow run fix.yml -R ThomasWCode/author-check -f repo=NAME -f pr=N
-  gh run watch -R ThomasWCode/author-check
+  gh workflow run fix.yml -R werkeln/author-check -f repo=NAME -f pr=N
+  gh run watch -R werkeln/author-check
   ```
 
   Add `-f dry_run=true` to see what it would do without changing anything. Locally, `python fix.py --repo NAME --pr N [--dry-run]` does the same with your `gh` sign-in (Python 3, git and the GitHub CLI, no packages).
 - **On a branch with no PR,** the default branch included: give `-f branch=BRANCH` (locally `--branch BRANCH`) instead of the PR. It fixes the commits only, as there is no description or comment to edit, and reports in the run instead of on a PR.
 
   ```sh
-  gh workflow run fix.yml -R ThomasWCode/author-check -f repo=NAME -f branch=main -f dry_run=true
+  gh workflow run fix.yml -R werkeln/author-check -f repo=NAME -f branch=main -f dry_run=true
   ```
 
   On any other branch it fixes the commits that aren't on the default branch. On the default branch it fixes its whole history, from the first commit, such as one pushed before repo-guard added the check. The ruleset refuses that push, because the rewritten commits have no `author-check` status, so the fix turns the ruleset off for the push and back on straight after, even if the push fails. If turning it back on fails, the run says so and fails; repo-guard's next run turns it back on too. Every commit on the default branch gets a new hash, so branches made from the old one still hold its old commits: fix each of them (`-f branch=NAME`, or `/author-check fix` on its PR), and their copies come out the same as the new default branch's, so only their own commits are left in the PR. A clone of the default branch catches up with `git pull --rebase`.

@@ -1,9 +1,9 @@
 # Fixes what the author check fails on a PR (see fix.py). Started by a
 # "/author-check fix" comment from the repo owner on the PR, through the
 # caller (with that repo's own token), or on demand (with FIX_TOKEN):
-#   gh workflow run fix.yml -R ThomasWCode/author-check -f repo=NAME -f pr=N
+#   gh workflow run fix.yml -R werkeln/author-check -f repo=NAME -f pr=N
 # On demand it can also fix a branch with no PR, the default one included:
-#   gh workflow run fix.yml -R ThomasWCode/author-check -f repo=NAME -f branch=BRANCH
+#   gh workflow run fix.yml -R werkeln/author-check -f repo=NAME -f branch=BRANCH
 name: author-check fix
 
 on:
@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: ThomasWCode/author-check
+          repository: werkeln/author-check
           persist-credentials: false
       - name: Fix
         env:
