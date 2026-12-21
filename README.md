@@ -19,6 +19,8 @@ gh workflow run guard.yml -R ThomasWCode/repo-guard -f update_callers=true
 
 ## Fixing a failed check
 
+After a comment triggers a fix, the workflow calls `./.github/workflows/check.yml` from the same revision. This keeps the recheck independent of the account name.
+
 The fix run ([`fix.py`](fix.py)) repairs what the check fails, using the check's own rules:
 
 - commits by a wrong author or committer, or with a footer in the message, are rewritten with the same files, parents and dates, then force-pushed. Only failing identities change, and a rewritten commit loses its signature;
